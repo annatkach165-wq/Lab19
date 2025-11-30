@@ -1,0 +1,18 @@
+import pandas as pd
+
+months = ("January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December")
+values = []
+
+print("Введіть кількість бетонних плит по місяцях:")
+
+for month in months:
+    num = int(input(f"{month}:"))
+    values.append(num)
+
+series = pd.Series(values, index=months)
+
+series.to_json("beton.json", indent=4)
+
+
+print("Дані збережено у beton.json")

@@ -1,0 +1,15 @@
+import pandas as pd
+
+df = pd.read_csv("production.csv")
+
+new_rows = pd.DataFrame({
+    "Firm1":[120,140,160],
+    "Firm2":[200,210,220],
+    "Firm3":[300,310,330]
+}, index=["NewMonth1", "NewMonth2", "NewMonth3"])
+
+df = pd.concat([df, new_rows])
+
+df.to_csv("all.csv", index=True)
+
+print("Готово. Файл all.csv створено.")
